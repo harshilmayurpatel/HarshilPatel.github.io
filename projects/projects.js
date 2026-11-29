@@ -21,7 +21,7 @@
   if (!grid) return;
 
   var state = { cat: "all", q: "" };
-  var BADGE = { featured: "★ Featured", live: "▶ Live demo", new: "New" };
+  var BADGE = { featured: "★ Featured", live: "▶ Live demo", new: "New", wip: "◔ In progress" };
   var CAT_LABEL = {};
   CATS.forEach(function (c) { CAT_LABEL[c[0]] = c[1]; });
 
@@ -92,6 +92,19 @@
         '<rect class="pv-headset" x="38" y="18" width="44" height="22" rx="9"/>' +
         '<circle class="pv-lens" cx="51" cy="29" r="5"/><circle class="pv-lens" cx="69" cy="29" r="5"/>' +
         '<circle class="pv-ball" r="3.2" data-still="110,30"><animateMotion dur="3.6s" repeatCount="indefinite" path="M10 30 A50 14 0 1 0 110 30 A50 14 0 1 0 10 30"/></circle>' +
+      "</svg>",
+    dash:
+      // A tiny report page: three KPI tiles, a risk donut and a bar chart
+      '<svg viewBox="0 0 120 56" class="pv pv-dash" aria-hidden="true">' +
+        [0, 1, 2].map(function (i) {
+          return '<rect class="pv-kpi" x="' + (4 + i * 39) + '" y="2" width="35" height="12" rx="3" style="--i:' + i + '"/>';
+        }).join("") +
+        '<circle class="pv-ring" cx="22" cy="36" r="13"/>' +
+        '<circle class="pv-arc" pathLength="100" cx="22" cy="36" r="13"/>' +
+        '<line class="pv-axis" x1="46" y1="53" x2="116" y2="53"/>' +
+        [10, 18, 14, 30, 22].map(function (h, i) {
+          return '<rect class="pv-dbar' + (i === 3 ? " hi" : "") + '" x="' + (50 + i * 13.5) + '" y="' + (53 - h) + '" width="9" height="' + h + '" rx="2" style="--i:' + (i + 3) + '"/>';
+        }).join("") +
       "</svg>",
     pipeline:
       '<svg viewBox="0 0 120 56" class="pv pv-pipe" aria-hidden="true">' +

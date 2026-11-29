@@ -15,7 +15,7 @@ window.PROJECTS = [
     links: {
       code: "https://github.com/harshilmayurpatel/ask-my-ai"
     },
-    stats: [["19/19", "retrieval checks"], ["2", "AI endpoints"], ["$0", "to run"]],
+    stats: [["22/22", "retrieval checks"], ["2", "AI endpoints"], ["$0", "to run"]],
     caseStudy: {
       problem: "Recruiters skim a portfolio in under a minute and leave with questions the page doesn't answer. Separately, the site's voice mic only understood exact keyword commands.",
       built: "A retrieval-augmented generation (RAG) service with two endpoints: /chat streams grounded answers about my background, and /intent maps spoken sentences like \"can you make it darker\" to site actions.",
@@ -26,7 +26,7 @@ window.PROJECTS = [
         "Safeguards: CORS limited to this site, per-visitor rate limits, length caps, a prompt-injection guard, and an offline fallback that returns the best-matching facts."
       ],
       results: [
-        "19 of 19 retrieval test questions find the right section of my notes.",
+        "22 of 22 retrieval test questions find the right section of my notes.",
         "The intent model can only choose from a fixed list of site actions, validated on the server.",
         "Runs entirely on free tiers: local embeddings, Groq's free API, and Render's free web service."
       ],
@@ -63,6 +63,37 @@ window.PROJECTS = [
         "All data is synthetic, so the numbers show the method works, not clinical performance."
       ],
       role: "Solo project: research paper, data generation, NLP pipeline, models, explainability, Streamlit dashboard and Power BI export."
+    },
+    shots: []
+  },
+  {
+    slug: "powerbi-readmission",
+    title: "Power BI Readmission Dashboard",
+    tagline: "A 4-page Power BI report on 3,000 hospital patients, from overall readmission trends down to a drillthrough page with any single patient's full record and risk.",
+    category: "data",
+    tags: ["Power BI", "DAX", "Power Query", "Drillthrough", "Python"],
+    badges: ["new", "wip"],
+    preview: "dash",
+    links: {
+      code: "https://github.com/harshilmayurpatel/readmission-risk-analyzer/tree/main/powerbi"
+    },
+    stats: [["4", "report pages"], ["3,000", "synthetic patients"], ["39", "columns per patient"]],
+    caseStudy: {
+      problem: "A risk model is only useful if people can explore its results: which diagnoses and patients are high risk, whether the model can be trusted, and what an individual patient's record looks like.",
+      built: "The reporting side of my AI Readmission Risk Analyzer. A Python script exports one flat CSV (one row per patient), and a Power BI report turns it into four pages: Overview, Risk analysis, a searchable Patient list, and a drillthrough Patient detail page. It's in progress: the data and report design are done, and I'm building it in Power BI Desktop now.",
+      how: [
+        "Exported profile, hospital stay, vitals, labs, medications, the six NLP note flags, predicted risk and actual outcome into one CSV, so the model is simple to load and refresh.",
+        "Power Query sets the column types; DAX measures calculate readmission rate, average predicted risk and high-risk counts with CALCULATE.",
+        "Cross-filtering slicers by diagnosis, age group and insurance; conditional formatting colours risk green, amber or red to match the Streamlit app.",
+        "One drillthrough template page serves all 3,000 patients: right-click a patient to see their profile, risk gauge, vitals and labs against normal ranges, NLP flags and the full clinical note."
+      ],
+      results: [
+        "Designed to show the model works: 39% of high-risk patients were readmitted vs. 4% of low-risk.",
+        "And that the NLP adds value: patients with no warning flags in their notes were readmitted 3% of the time vs. 50–67% with five or six.",
+        "Together with the Streamlit app it forms one system: the app scores patients, Power BI reports on them.",
+        "Screenshots and the .pbix file are coming once the build is finished. All data is synthetic."
+      ],
+      role: "Solo project: data export, data model, DAX measures and report design."
     },
     shots: []
   },
