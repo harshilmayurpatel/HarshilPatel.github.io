@@ -41,7 +41,7 @@ window.PROJECTS = [
     category: "ai",
     tags: ["Python", "NLP", "scikit-learn", "XGBoost", "SHAP", "Streamlit", "Power BI"],
     badges: ["new", "featured", "live"],
-    preview: "bars",
+    preview: "clinic",
     links: {
       demo: "https://readmission-risk-analyzer.streamlit.app/",
       code: "https://github.com/harshilmayurpatel/readmission-risk-analyzer"
@@ -104,7 +104,7 @@ window.PROJECTS = [
     category: "data",
     tags: ["Python", "BeautifulSoup", "Pandas", "Matplotlib", "Seaborn", "Streamlit"],
     badges: ["featured", "live"],
-    preview: "bars",
+    preview: "hoop",
     links: {
       demo: "https://data-scrapping-aonbno2rm9z9adkfkvaxwy.streamlit.app/",
       code: "https://github.com/harshilmayurpatel/nba-stats-scraper"
@@ -135,7 +135,7 @@ window.PROJECTS = [
     category: "data",
     tags: ["Tableau", "Excel", "Data Cleaning", "KPIs"],
     badges: ["featured", "live"],
-    preview: "map",
+    preview: "ev",
     links: {
       demo: "https://public.tableau.com/app/profile/harshil.patel1403/viz/ElectricVehicleDataAnalysis_17743671212720/Dashboard1",
       code: "https://github.com/harshilmayurpatel/Electric-Vehicle-Data-Analysis"

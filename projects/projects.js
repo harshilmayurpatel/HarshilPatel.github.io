@@ -42,29 +42,48 @@
         '<rect class="pv-b pv-b3" x="6" y="40" width="44" height="12" rx="6"/>' +
         '<g class="pv-typing"><circle cx="16" cy="46" r="2"/><circle cx="23" cy="46" r="2"/><circle cx="30" cy="46" r="2"/></g>' +
       "</svg>",
-    bars:
-      '<svg viewBox="0 0 120 56" class="pv pv-bars" aria-hidden="true">' +
-        '<line class="pv-axis" x1="2" y1="53" x2="118" y2="53"/>' +
-        [26, 38, 20, 48, 32, 24, 14].map(function (h, i) {
-          return '<rect x="' + (5 + i * 16.5) + '" y="' + (53 - h) + '" width="11" height="' + h + '" rx="2" style="--i:' + i + '"' + (i === 3 ? ' class="hi"' : "") + "/>";
+    clinic:
+      // Readmission: risk phrases light up in a clinical note, then the
+      // risk gauge's needle swings into the red
+      '<svg viewBox="0 0 120 56" class="pv pv-clinic" aria-hidden="true">' +
+        '<rect class="pv-note" x="3" y="4" width="60" height="48" rx="4"/>' +
+        '<rect class="pv-hl pv-hl-a" x="23" y="16.4" width="22" height="5.2" rx="1.5" style="--i:0"/>' +
+        '<rect class="pv-hl pv-hl-r" x="8" y="30.4" width="24" height="5.2" rx="1.5" style="--i:1"/>' +
+        '<rect class="pv-hl pv-hl-r" x="28" y="44.4" width="18" height="5.2" rx="1.5" style="--i:2"/>' +
+        [48, 40, 50, 36, 46, 30].map(function (w, i) {
+          return '<rect class="pv-ln" x="9" y="' + (10.7 + i * 7) + '" width="' + w + '" height="2.6" rx="1.3"/>';
         }).join("") +
+        '<path class="pv-link" d="M66 30 H72"/>' +
+        '<path class="pv-g pv-g-lo" d="M75 42 A19 19 0 0 1 80.57 28.57"/>' +
+        '<path class="pv-g pv-g-md" d="M80.57 28.57 A19 19 0 0 1 96.97 23.23"/>' +
+        '<path class="pv-g pv-g-hi" d="M96.97 23.23 A19 19 0 0 1 113 42"/>' +
+        '<line class="pv-needle" x1="94" y1="42" x2="94" y2="27"/>' +
+        '<circle class="pv-hub" cx="94" cy="42" r="2.6"/>' +
       "</svg>",
-    map:
-      '<svg viewBox="0 0 120 56" class="pv pv-map" aria-hidden="true">' +
-        (function () {
-          // A tiny tile-grid "map": darker tiles = higher adoption
-          var rows = ["..xx....xx..", ".xxxx.xxxxx.", "xxxxxxxxxxxx", ".xxxxxxxxxx.", "..xxxx.xxx..", "...xx...x..."];
-          var heat = [3, 1, 2, 4, 1, 2, 3, 1, 4, 2, 1, 3];
-          var out = "";
-          rows.forEach(function (r, y) {
-            r.split("").forEach(function (ch, x) {
-              if (ch !== "x") return;
-              var lvl = (heat[(x + y * 5) % heat.length] + y) % 4;
-              out += '<rect class="t' + lvl + '" x="' + (6 + x * 9.2) + '" y="' + (2 + y * 9) + '" width="8" height="8" rx="1.6" style="--i:' + (x + y) + '"/>';
-            });
-          });
-          return out;
-        })() +
+    hoop:
+      // NBA: a shot arcs through the air and drops through the net
+      '<svg viewBox="0 0 120 56" class="pv pv-hoop" aria-hidden="true">' +
+        '<line class="pv-axis" x1="2" y1="53" x2="118" y2="53"/>' +
+        '<line class="pv-pole" x1="112" y1="53" x2="112" y2="12"/>' +
+        '<rect class="pv-board" x="106" y="6" width="3.5" height="24" rx="1"/>' +
+        '<path class="pv-net" d="M92 22 L95.5 33 L102.5 33 L106 22 M95 27.5 H103 M97 22 L98 33 M101 22 L100 33"/>' +
+        '<line class="pv-rim" x1="91" y1="22" x2="106" y2="22"/>' +
+        '<path class="pv-shot" pathLength="100" d="M12 44 Q50 -12 98.5 19"/>' +
+        '<circle class="pv-hball" r="4.2" data-still="98.5,30"><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;0.903;1;1" keyTimes="0;0.55;0.75;1" calcMode="linear" path="M12 44 Q50 -12 98.5 19 L98.5 30"/></circle>' +
+      "</svg>",
+    ev:
+      // EV market: a battery charges cell by cell beside the registrations
+      // growth line (model years 2011 to 2023)
+      '<svg viewBox="0 0 120 56" class="pv pv-ev" aria-hidden="true">' +
+        '<rect class="pv-batt" x="5" y="13" width="56" height="30" rx="5"/>' +
+        '<rect class="pv-tip" x="61" y="23" width="4" height="10" rx="1.5"/>' +
+        [0, 1, 2, 3].map(function (i) {
+          return '<rect class="pv-cell" x="' + (9.5 + i * 12.5) + '" y="17.5" width="10" height="21" rx="2" style="--i:' + i + '"/>';
+        }).join("") +
+        '<path class="pv-bolt" d="M37 15 L27 30 L33 30 L29 41 L41 25 L35 25 Z"/>' +
+        '<line class="pv-axis" x1="72" y1="50" x2="118" y2="50"/>' +
+        '<path class="pv-grow" pathLength="100" d="M73 47 L80 46 L87 43 L94 39 L101 31 L108 20 L115 9"/>' +
+        '<circle class="pv-gdot" cx="115" cy="9" r="2.6"/>' +
       "</svg>",
     path:
       '<svg viewBox="0 0 120 56" class="pv pv-path" aria-hidden="true">' +

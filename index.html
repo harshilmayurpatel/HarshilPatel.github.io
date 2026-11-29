@@ -342,15 +342,14 @@
           <p class="project-tag">Data Pipeline &middot; Python</p>
           <h3 class="project-title">NBA Data Scraping &amp; Statistical Analysis</h3>
           <p class="project-desc">An automated scraping pipeline pulling real-time NBA statistics, processed into 18+ visualizations covering performance trends and season insights.</p>
-          <svg class="mini-chart chart-bars" viewBox="0 0 120 44" aria-hidden="true">
+          <svg class="mini-chart chart-hoop" viewBox="0 0 120 44" aria-hidden="true">
             <line class="chart-axis" x1="0" y1="43" x2="120" y2="43"/>
-            <rect x="4"   y="18" width="12" height="25" rx="2" style="--i:0"/>
-            <rect x="21"  y="10" width="12" height="33" rx="2" style="--i:1"/>
-            <rect x="38"  y="22" width="12" height="21" rx="2" style="--i:2"/>
-            <rect x="55"  y="4"  width="12" height="39" rx="2" style="--i:3" class="hi"/>
-            <rect x="72"  y="14" width="12" height="29" rx="2" style="--i:4"/>
-            <rect x="89"  y="20" width="12" height="23" rx="2" style="--i:5"/>
-            <rect x="106" y="26" width="12" height="17" rx="2" style="--i:6"/>
+            <line class="hoop-pole" x1="114" y1="43" x2="114" y2="10"/>
+            <rect class="hoop-board" x="108" y="3" width="3.5" height="20" rx="1"/>
+            <path class="hoop-net" d="M94 17 L97 26 L103 26 L106 17 M96 21.5 H104 M98 17 L99 26 M102 17 L101 26"/>
+            <path class="hoop-shot" pathLength="100" d="M8 38 Q50 -12 100 13"/>
+            <circle class="hoop-ball" cx="100" cy="12" r="3.8"/>
+            <line class="hoop-rim" x1="93" y1="17" x2="108" y2="17"/>
           </svg>
           <ul class="project-stats">
             <li><strong><span class="count" data-to="18">18</span>+</strong> visualizations</li>
@@ -373,11 +372,18 @@
           <p class="project-tag">Dashboard &middot; Tableau</p>
           <h3 class="project-title">Electric Vehicle Market Analysis</h3>
           <p class="project-desc">An interactive Tableau dashboard on 150K+ EV registrations — growth by model year, state-level maps, top makers, and BEV vs. PHEV distribution.</p>
-          <svg class="mini-chart chart-line" viewBox="0 0 120 44" aria-hidden="true">
-            <line class="chart-axis" x1="0" y1="43" x2="120" y2="43"/>
-            <path class="line-area" d="M2 40 L20 37 L38 35 L56 30 L74 24 L92 15 L118 5 L118 43 L2 43 Z"/>
-            <path class="line-path" pathLength="100" d="M2 40 L20 37 L38 35 L56 30 L74 24 L92 15 L118 5"/>
-            <circle class="line-dot" cx="118" cy="5" r="3"/>
+          <svg class="mini-chart chart-line chart-ev" viewBox="0 0 120 44" aria-hidden="true">
+            <rect class="ev-batt" x="3" y="9" width="48" height="26" rx="4"/>
+            <rect class="ev-tip" x="51" y="17.5" width="3.5" height="9" rx="1.2"/>
+            <rect class="ev-cell" x="7"    y="13" width="8.5" height="18" rx="1.6" style="--i:0"/>
+            <rect class="ev-cell" x="17.5" y="13" width="8.5" height="18" rx="1.6" style="--i:1"/>
+            <rect class="ev-cell" x="28"   y="13" width="8.5" height="18" rx="1.6" style="--i:2"/>
+            <rect class="ev-cell" x="38.5" y="13" width="8.5" height="18" rx="1.6" style="--i:3"/>
+            <path class="ev-bolt" d="M30 10 L21 24 L26.5 24 L23 34 L33.5 19.5 L28 19.5 Z"/>
+            <line class="chart-axis" x1="62" y1="43" x2="120" y2="43"/>
+            <path class="line-area" d="M63 40 L72 39 L81 36 L90 31 L99 24 L108 14 L117 5 L117 43 L63 43 Z"/>
+            <path class="line-path" pathLength="100" d="M63 40 L72 39 L81 36 L90 31 L99 24 L108 14 L117 5"/>
+            <circle class="line-dot" cx="117" cy="5" r="3"/>
           </svg>
           <ul class="project-stats">
             <li><strong>150K+</strong> EV records</li>
