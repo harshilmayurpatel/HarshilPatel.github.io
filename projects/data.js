@@ -35,6 +35,38 @@ window.PROJECTS = [
     shots: []
   },
   {
+    slug: "readmission-risk",
+    title: "AI Readmission Risk Analyzer",
+    tagline: "Predicts which hospital patients will be readmitted within 30 days by reading their clinical notes alongside EHR data, with SHAP explanations, a Streamlit app and a Power BI report.",
+    category: "ai",
+    tags: ["Python", "NLP", "scikit-learn", "XGBoost", "SHAP", "Streamlit", "Power BI"],
+    badges: ["new", "featured", "live"],
+    preview: "bars",
+    links: {
+      demo: "https://readmission-risk-analyzer.streamlit.app/",
+      code: "https://github.com/harshilmayurpatel/readmission-risk-analyzer"
+    },
+    stats: [["0.78", "AUC-ROC"], ["+4.4 pts", "AUC from notes"], ["3,000", "synthetic patients"]],
+    caseStudy: {
+      problem: "Hospitals are penalized when patients come back within 30 days, and much of the warning sign (poor support at home, no follow-up, unstable at discharge) is written in free-text clinical notes, not in structured fields.",
+      built: "A working implementation of my Pace University paper: structured EHR data plus NLP on discharge notes, three supervised models, SHAP explanations, and a 6-page Streamlit dashboard with a per-patient risk simulator. A flat export feeds a Power BI report with a drillthrough page for each patient.",
+      how: [
+        "Generated a MIMIC-style synthetic cohort of 3,000 admissions (real MIMIC needs PhysioNet credentialing), with notes whose content is correlated with the outcome.",
+        "Turned notes into features with TF-IDF and a Word2Vec embedding (it upgrades to ClinicalBERT automatically when Hugging Face is reachable), plus six rule-based NLP risk flags such as low social support or no follow-up arranged.",
+        "Compared Logistic Regression, Random Forest and XGBoost on structured-only vs. structured + note features, with an 80/20 split and cross-validation.",
+        "Explained every prediction with SHAP and shipped an interpretable Logistic Regression in the dashboard, which shows each patient's record, risk gauge, drivers and their note as a handwritten page."
+      ],
+      results: [
+        "Adding note features raised AUC-ROC from 0.733 to 0.777 and recall to 72.9%, the metric that matters most clinically.",
+        "Risk bands separate patients well: 39% of high-risk patients were readmitted vs. 4% of low-risk.",
+        "Patients with no NLP warning flags were readmitted 3% of the time, vs. 50–67% with five or six flags.",
+        "All data is synthetic, so the numbers show the method works, not clinical performance."
+      ],
+      role: "Solo project: research paper, data generation, NLP pipeline, models, explainability, Streamlit dashboard and Power BI export."
+    },
+    shots: []
+  },
+  {
     slug: "nba-analysis",
     title: "NBA 2024–25 Data Scraping & Statistical Analysis",
     tagline: "An automated pipeline that scrapes real-time NBA statistics and turns them into 18+ visualizations of performance trends.",

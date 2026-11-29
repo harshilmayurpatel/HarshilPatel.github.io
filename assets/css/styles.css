@@ -693,9 +693,14 @@ main{ padding-left: var(--rail-w); }
 .project-card.project-card-wide{ grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 .wide-copy{ display: flex; flex-direction: column; gap: 14px; }
 .project-card-wide .chart-chat{ height: auto; max-height: 150px; }
+/* Readmission card: readmission rate by risk band */
+.project-card-wide .chart-risk{ height: auto; max-height: 160px; }
+.chart-risk text{ font-family: var(--font-mono); font-size: 10px; fill: var(--muted); text-anchor: middle; dominant-baseline: hanging; }
+.chart-risk text.risk-val{ fill: var(--ink); font-size: 11px; dominant-baseline: auto; }
 @media (max-width: 900px){
   .project-card.project-card-wide{ grid-template-columns: 1fr; gap: 18px; }
   .project-card-wide .chart-chat{ order: -1; max-height: 110px; }
+  .project-card-wide .chart-risk{ order: -1; max-height: 130px; }
 }
 .project-link.project-link-solid{ background: var(--accent); border-color: var(--accent); color: #fff; cursor: pointer; }
 .project-link.project-link-solid:hover{ color: #fff; filter: brightness(1.08); }

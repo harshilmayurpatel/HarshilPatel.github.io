@@ -297,7 +297,7 @@
     <div class="stage-inner">
       <p class="stage-eyebrow">Stage 03 — Build</p>
       <h2 class="stage-title">What comes out the other end</h2>
-      <p class="stage-lede">A sample of things I've shipped — a RAG assistant, a scraping pipeline, a dashboard, and an AI puzzle solver.</p>
+      <p class="stage-lede">A sample of things I've shipped — a RAG assistant, a scraping pipeline, a dashboard, an AI puzzle solver, and a clinical NLP model.</p>
 
       <div class="project-grid">
         <article class="project-card project-card-featured project-card-wide">
@@ -420,6 +420,42 @@
             <a class="project-link" href="https://github.com/harshilmayurpatel/Sokoban-AI-Solver" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>GitHub</a>
           </div>
         </article>
+
+        <article class="project-card project-card-featured project-card-wide">
+          <div class="wide-copy">
+            <p class="project-tag">NLP &middot; Healthcare ML &middot; Power BI</p>
+            <h3 class="project-title">AI Readmission Risk Analyzer</h3>
+            <p class="project-desc">Predicts which hospital patients will be readmitted within 30 days by reading their clinical notes alongside EHR data. SHAP explains every prediction, a Streamlit app scores each patient, and a Power BI report explores the results. Built on synthetic data.</p>
+            <ul class="project-stats">
+              <li><strong>0.78</strong> AUC-ROC</li>
+              <li><strong>+4.4 pts</strong> AUC from notes</li>
+              <li><strong>3,000</strong> patients</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip chip-sm">NLP</span>
+              <span class="chip chip-sm">XGBoost</span>
+              <span class="chip chip-sm">SHAP</span>
+              <span class="chip chip-sm">Streamlit</span>
+              <span class="chip chip-sm">Power BI</span>
+            </div>
+            <div class="project-footer">
+              <a class="project-link" href="https://readmission-risk-analyzer.streamlit.app/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>Live app</a>
+              <a class="project-link" href="https://github.com/harshilmayurpatel/readmission-risk-analyzer" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>GitHub</a>
+            </div>
+          </div>
+          <svg class="mini-chart chart-bars chart-risk" viewBox="0 0 240 112" role="img" aria-label="Readmission rate by predicted risk: low 4%, medium 14%, high 39%">
+            <line class="chart-axis" x1="10" y1="88" x2="230" y2="88"/>
+            <rect x="30"  y="80" width="44" height="8"  rx="3" style="--i:0"/>
+            <rect x="98"  y="59" width="44" height="29" rx="3" style="--i:1"/>
+            <rect x="166" y="8"  width="44" height="80" rx="3" style="--i:2" class="hi"/>
+            <text class="risk-val" x="52"  y="74">4%</text>
+            <text class="risk-val" x="120" y="53">14%</text>
+            <text class="risk-val" x="188" y="2">39%</text>
+            <text x="52"  y="104">Low risk</text>
+            <text x="120" y="104">Medium</text>
+            <text x="188" y="104">High risk</text>
+          </svg>
+        </article>
       </div>
 
       <p class="also-built-label">Also built</p>
@@ -438,7 +474,7 @@
 
       <div class="see-all-wrap">
         <a class="see-all" href="projects/">
-          <span>See all projects</span><span class="see-all-n">7</span><span class="see-all-arrow" aria-hidden="true">→</span>
+          <span>See all projects</span><span class="see-all-n">8</span><span class="see-all-arrow" aria-hidden="true">→</span>
         </a>
         <p class="see-all-note">Case studies, live demos and code for everything I've built.</p>
       </div>
