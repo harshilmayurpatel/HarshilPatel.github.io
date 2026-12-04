@@ -150,6 +150,7 @@
   // SVG <animateMotion> ignores the reduced-motion CSS, so drop it there
   function stillIfReduced(root) {
     if (!reduceMotion) return;
+    Array.prototype.forEach.call(root.querySelectorAll("animateTransform, animate"), function (m) { m.remove(); });
     Array.prototype.forEach.call(root.querySelectorAll("animateMotion"), function (m) {
       var el = m.parentNode, still = el.getAttribute("data-still");
       m.remove();
@@ -267,6 +268,94 @@
 
   /* ---------- Case-study panel ---------- */
   var lastFocus = null, openSlug = null;
+  var WALK = window.WALKTHROUGHS || {};
+  var wk = { io: null, timer: null, idx: -1 };
+
+  // "How it works": animated steps first, then the case study
+  function walkthrough(p) {
+    var w = WALK[p.slug];
+    if (!w || !w.steps || !w.steps.length) return "";
+    var n = w.steps.length;
+    return '<section class="wk" aria-label="How it works">' +
+      '<div class="wk-head"><h3>How it works</h3>' +
+        '<button type="button" class="wk-play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg><span>Play walkthrough</span></button></div>' +
+      (w.intro ? '<p class="wk-sub">' + esc(w.intro) + "</p>" : "") +
+      '<div class="wk-dots" role="group" aria-label="Jump to a step">' + w.steps.map(function (s, i) {
+        return '<button type="button" data-step="' + i + '" aria-label="Step ' + (i + 1) + ": " + esc(s.title) + '"></button>';
+      }).join("") + "</div>" +
+      '<ol class="wk-steps">' + w.steps.map(function (s, i) {
+        return '<li class="wk-step" data-step="' + i + '"><div class="wk-scene">' + s.svg + "</div>" +
+          '<div class="wk-copy"><div class="wk-meta"><span class="wk-num">' + (i < 9 ? "0" : "") + (i + 1) + "</span><span>of " + n + "</span></div>" +
+          "<h4>" + esc(s.title) + "</h4><p>" + esc(s.text) + "</p></div></li>" +
+          (i < n - 1 ? '<li class="wk-hand" aria-hidden="true"><i></i><span>' + esc(s.pass || "Next") + "</span></li>" : "");
+      }).join("") + "</ol></section>" +
+      '<p class="pj-divider">Case study</p>';
+  }
+
+  function stopTour() {
+    clearTimeout(wk.timer); wk.timer = null; wk.idx = -1;
+    var b = panelBody.querySelector(".wk-play");
+    if (b) { b.setAttribute("aria-pressed", "false"); b.querySelector("span").textContent = "Play walkthrough"; }
+    Array.prototype.forEach.call(panelBody.querySelectorAll(".wk-step.on"), function (s) { s.classList.remove("on"); });
+  }
+  function showStep(i, smooth) {
+    var steps = panelBody.querySelectorAll(".wk-step");
+    var el = steps[i];
+    if (!el) return;
+    Array.prototype.forEach.call(steps, function (s) { s.classList.toggle("on", s === el); });
+    el.classList.add("in");
+    replayPreview(el.querySelector(".wk-scene svg"));
+    el.scrollIntoView({ behavior: smooth && !reduceMotion ? "smooth" : "auto", block: "center" });
+  }
+  function tourNext() {
+    var steps = panelBody.querySelectorAll(".wk-step");
+    wk.idx++;
+    if (wk.idx >= steps.length) { stopTour(); return; }
+    showStep(wk.idx, true);
+    wk.timer = setTimeout(tourNext, 4200);
+  }
+  function setupWalkthrough() {
+    if (wk.io) { wk.io.disconnect(); wk.io = null; }
+    stopTour();
+    var steps = panelBody.querySelectorAll(".wk-step");
+    if (!steps.length) return;
+    var dots = panelBody.querySelectorAll(".wk-dots button");
+    // Intro plays when a step scrolls into view; loops pause off-screen
+    if ("IntersectionObserver" in window) {
+      wk.io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var i = +e.target.getAttribute("data-step");
+          e.target.classList.toggle("is-offscreen", !e.isIntersecting);
+          if (e.isIntersecting) e.target.classList.add("in");
+          if (dots[i]) dots[i].classList.toggle("on", e.isIntersecting && e.intersectionRatio > 0.45);
+        });
+      }, { root: panelBody, threshold: [0, 0.45] });
+      Array.prototype.forEach.call(steps, function (s) { wk.io.observe(s); });
+    } else {
+      Array.prototype.forEach.call(steps, function (s) { s.classList.add("in"); });
+    }
+    // Hovering or tapping a scene replays it from the start
+    Array.prototype.forEach.call(steps, function (s) {
+      var svgEl = s.querySelector(".wk-scene svg");
+      s.querySelector(".wk-scene").addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") replayPreview(svgEl); });
+      s.querySelector(".wk-scene").addEventListener("click", function () { replayPreview(svgEl); });
+    });
+    Array.prototype.forEach.call(dots, function (b) {
+      b.addEventListener("click", function () { stopTour(); showStep(+b.getAttribute("data-step"), true); });
+    });
+    var play = panelBody.querySelector(".wk-play");
+    play.addEventListener("click", function () {
+      if (wk.timer) { stopTour(); return; }
+      play.setAttribute("aria-pressed", "true"); play.querySelector("span").textContent = "Stop";
+      wk.idx = -1; tourNext();
+    });
+  }
+  // A manual scroll or key press ends the auto tour
+  ["wheel", "touchstart", "keydown"].forEach(function (ev) {
+    panelBody.addEventListener(ev, function (e) {
+      if (wk.timer && !(e.target.closest && e.target.closest(".wk-play"))) stopTour();
+    }, { passive: true });
+  });
 
   function list(items) {
     return "<ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
@@ -286,6 +375,8 @@
             (s.caption ? "<figcaption>" + esc(s.caption) + "</figcaption>" : "") + "</figure>";
         }).join("") + "</div>"
       : '<div class="pj-hero-visual">' + (PREVIEW[p.preview] || "") + "</div>";
+    var walk = walkthrough(p);
+    if (walk && !(p.shots || []).length) shots = "";
 
     panelBody.innerHTML =
       '<p class="project-tag">' + esc(CAT_LABEL[p.category] || "") + '</p>' +
@@ -293,11 +384,12 @@
       '<p class="pj-panel-lede">' + esc(p.tagline) + "</p>" +
       (p.badges && p.badges.length ? '<div class="pj-badges pj-badges-inline">' + badges(p) + "</div>" : "") +
       (actions ? '<div class="pj-actions">' + actions + "</div>" : "") +
+      walk +
       shots +
       ((p.stats || []).length ? '<ul class="pj-stats">' + p.stats.map(function (s) { return "<li><strong>" + esc(s[0]) + "</strong>" + esc(s[1]) + "</li>"; }).join("") + "</ul>" : "") +
       (cs.problem ? "<section><h3>The problem</h3><p>" + esc(cs.problem) + "</p></section>" : "") +
       (cs.built ? "<section><h3>What I built</h3><p>" + esc(cs.built) + "</p></section>" : "") +
-      (cs.how && cs.how.length ? "<section><h3>How it works</h3>" + list(cs.how) + "</section>" : "") +
+      (cs.how && cs.how.length ? "<section><h3>" + (walk ? "Under the hood" : "How it works") + "</h3>" + list(cs.how) + "</section>" : "") +
       (cs.results && cs.results.length ? "<section><h3>Results</h3>" + list(cs.results) + "</section>" : "") +
       (cs.role ? "<section><h3>My role</h3><p>" + esc(cs.role) + "</p></section>" : "") +
       '<section><h3>Stack</h3><div class="chip-row">' + p.tags.map(function (t) { return '<span class="chip chip-sm">' + esc(t) + "</span>"; }).join("") + "</div></section>" +
@@ -308,6 +400,7 @@
     panel.scrollTop = 0;
     panelBody.scrollTop = 0;
     stillIfReduced(panelBody);
+    setupWalkthrough();
     requestAnimationFrame(function () { panelBody.classList.add("in"); });
   }
 
@@ -328,6 +421,7 @@
 
   function closePanel() {
     if (!openSlug) return;
+    stopTour();
     openSlug = null;
     document.title = "All projects · Harshil Patel";
     panel.classList.remove("open"); scrim.classList.remove("open");
