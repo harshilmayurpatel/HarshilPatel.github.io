@@ -334,12 +334,6 @@
     } else {
       Array.prototype.forEach.call(steps, function (s) { s.classList.add("in"); });
     }
-    // Hovering or tapping a scene replays it from the start
-    Array.prototype.forEach.call(steps, function (s) {
-      var svgEl = s.querySelector(".wk-scene svg");
-      s.querySelector(".wk-scene").addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") replayPreview(svgEl); });
-      s.querySelector(".wk-scene").addEventListener("click", function () { replayPreview(svgEl); });
-    });
     Array.prototype.forEach.call(dots, function (b) {
       b.addEventListener("click", function () { stopTour(); showStep(+b.getAttribute("data-step"), true); });
     });
