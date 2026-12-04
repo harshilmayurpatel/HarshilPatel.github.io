@@ -187,15 +187,15 @@
     var cold = imperial ? temp <= 40 : temp <= 4;
     var hot = imperial ? temp >= 86 : temp >= 30;
     var base = "Have a " + (part === "night" ? "restful night" : "lovely " + part);
-    if (kind === "rain" || kind === "drizzle") return base + " — maybe grab an umbrella ☔";
-    if (kind === "thunder") return base + " — stay cozy indoors ⛈️";
-    if (kind === "snow") return base + " — bundle up, it's snowing ❄️";
-    if (kind === "fog") return base + " — take it slow out there 🌫️";
-    if (kind === "wind") return base + " — hold onto your hat 🌬️";
-    if (cold) return base + " — stay warm 🧣";
-    if (hot) return base + " — stay cool and hydrated 🥤";
-    if (kind === "sun") return base + " — enjoy the sunshine ☀️";
-    if (kind === "moon") return base + " — clear skies tonight ✨";
+    if (kind === "rain" || kind === "drizzle") return base + ". Maybe grab an umbrella ☔";
+    if (kind === "thunder") return base + ". Stay cozy indoors ⛈️";
+    if (kind === "snow") return base + ". Bundle up, it's snowing ❄️";
+    if (kind === "fog") return base + ". Take it slow out there 🌫️";
+    if (kind === "wind") return base + ". Hold onto your hat 🌬️";
+    if (cold) return base + ". Stay warm 🧣";
+    if (hot) return base + ". Stay cool and hydrated 🥤";
+    if (kind === "sun") return base + ". Enjoy the sunshine ☀️";
+    if (kind === "moon") return base + ". Clear skies tonight ✨";
     return base + " 🙂";
   }
 

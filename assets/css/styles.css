@@ -457,6 +457,20 @@ main{ padding-left: var(--rail-w); }
   box-shadow: 0 26px 54px var(--shadow);
   z-index: 0;
 }
+/* Sides and bottom of the border sit ON TOP of the photo, so the lines stay
+   crisp when the photo pops out on hover. The top edge stays behind it, so
+   the head still rises out over the box. */
+.photo-frame::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--accent);
+  border-top-color: transparent;
+  border-radius: 26px;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.35);
+  pointer-events: none;
+  z-index: 2;
+}
 .photo-frame img{
   position: relative;
   z-index: 1;
