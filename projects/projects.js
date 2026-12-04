@@ -216,7 +216,7 @@
       emptyEl.hidden = shown > 0;
       if (!shown) document.getElementById("pjEmptyQ").textContent = state.q ? "“" + state.q + "”" : "this filter";
     };
-    if (document.startViewTransition && !reduceMotion) document.startViewTransition(run);
+    if (document.startViewTransition && !reduceMotion && !document.hidden) document.startViewTransition(run).ready.catch(function () {});
     else run();
   }
 

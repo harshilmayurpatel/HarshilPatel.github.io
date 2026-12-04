@@ -281,7 +281,8 @@
       }
 
       switching = true;
-      if (document.startViewTransition) {
+      // A hidden tab can't render the ripple, so just switch there
+      if (document.startViewTransition && !document.hidden) {
         // Double ripple from the button's center, sized to reach the far corner
         var r = themeBtn.getBoundingClientRect();
         var x = r.left + r.width / 2;
@@ -322,6 +323,7 @@
             setTimeout(function () { oldLayer.remove(); }, 250);
           }
         };
+        vt.ready.catch(function () {}); // an aborted ripple isn't an error
         vt.finished.then(finish, finish);
       } else {
         // Older browsers: everything crossfades together
